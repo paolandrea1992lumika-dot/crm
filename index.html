@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CriptoLu - CRM</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0d1b2a 100%);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    /* Hero */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: #ffd700;
+      font-size: 0.8rem;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ffffff 0%, #ffd700 60%, #ffaa00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 560px;
+      margin-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #0a0a1a;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 215, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 16px 40px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: #ffd700;
+      color: #ffd700;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      gap: 60px;
+      margin-top: 70px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffd700;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .services {
+      padding: 80px 40px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .services h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 50px;
+      color: #fff;
+    }
+
+    .services h2 span {
+      color: #ffd700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 215, 0, 0.5);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.3);
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CRIPTO<span>LU</span></div>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Clientes</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="badge">Plataforma de Comercio Digital</div>
+
+    <h1>Bienvenidos a CriptoLu</h1>
+
+    <p class="subtitle">
+      Tu plataforma de confianza para gestionar clientes, operaciones y servicios de comercio digital en un solo lugar.
+    </p>
+
+    <div class="btn-group">
+      <a href="#" class="btn-primary">Comenzar ahora</a>
+      <a href="#" class="btn-secondary">Ver servicios</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">500+</div>
+        <div class="stat-label">Clientes activos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Soporte disponible</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Seguridad garantizada</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="services">
+    <h2>Nuestros <span>Servicios</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">💱</div>
+        <h3>Intercambio de Cripto</h3>
+        <p>Compra y vende criptomonedas de forma rápida, segura y con las mejores tasas del mercado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <h3>Gestión de Clientes</h3>
+        <p>Administra todos tus clientes, historial de operaciones y comunicaciones desde un panel central.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Reportes en Tiempo Real</h3>
+        <p>Visualiza estadísticas, ganancias y movimientos de tu negocio con gráficos actualizados.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Pagos Seguros</h3>
+        <p>Transacciones cifradas y protegidas. La seguridad de tu dinero es nuestra prioridad.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 CriptoLu &mdash; Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
